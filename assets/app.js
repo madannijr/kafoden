@@ -20,3 +20,8 @@ window.togglePasswordVisibility = function (inputId, bouton) {
         icone.classList.add('bi-eye');
     }
 };
+
+// Enregistre le service worker (nécessaire pour la PWA)
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+}
