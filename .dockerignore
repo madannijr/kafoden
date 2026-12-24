@@ -1,0 +1,9 @@
+.git
+.idea
+var
+vendor
+node_modules
+.env.local
+.env.*.local
+public/uploads
+public/assets
