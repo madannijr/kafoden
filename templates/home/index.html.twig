@@ -3,31 +3,73 @@
 {% block title %}Kafoden — Trouvez votre trajet{% endblock %}
 
 {% block body %}
-    <div class="container py-4">
+    <style>
+        .hero {
+            --hero-img: url('{{ asset('images/hero.jpg') }}');
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            /* Dégradé sombre à gauche pour bien lire le texte, puis l'image */
+            background:
+                    linear-gradient(90deg, rgba(8, 38, 30, .88) 0%, rgba(8, 38, 30, .6) 50%, rgba(8, 38, 30, .15) 100%),
+                    var(--hero-img) center / cover no-repeat;
+        }
+        /* Sur téléphone : on assombrit toute l'image */
+        @media (max-width: 767px) {
+            .hero {
+                min-height: 0;
+                background:
+                        linear-gradient(rgba(8, 38, 30, .8), rgba(8, 38, 30, .8)),
+                        var(--hero-img) center / cover no-repeat;
+            }
+        }
+        .hero-pastille {
+            background: rgba(255, 255, 255, .15);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: .85rem;
+        }
+    </style>
 
-        <div class="card shadow-sm border-0 mb-4" style="background-color:#f8f9fa;">
-            <div class="card-body">
-                <form class="row g-3 align-items-end" method="get" action="{{ path('app_home') }}">
-                    <div class="col-md-4">
-                        <label class="form-label"><i class="bi bi-circle-fill text-primary small"></i> Départ</label>
-                        <input type="text" class="form-control" name="depart" placeholder="Ville de départ" value="{{ app.request.query.get('depart') }}">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label"><i class="bi bi-geo-alt-fill text-danger"></i> Arrivée</label>
-                        <input type="text" class="form-control" name="arrivee" placeholder="Ville d'arrivée" value="{{ app.request.query.get('arrivee') }}">
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label"><i class="bi bi-calendar3"></i> Date</label>
-                        <input type="date" class="form-control" name="date" value="{{ app.request.query.get('date') }}">
-                    </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary w-100 text-nowrap">
-                            <i class="bi bi-search"></i> Rechercher
-                        </button>
-                    </div>
-                </form>
+    <section class="hero py-5">
+        <div class="container">
+            <div class="col-lg-8">
+                <h1 class="fw-bold display-5">Le covoiturage<br>partout en Guinée</h1>
+                <p class="lead mb-3">En ville ou d'une région à l'autre, partagez vos trajets, divisez vos frais et voyagez en toute sécurité.</p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="hero-pastille"><i class="bi bi-signpost-2"></i> Urbain &amp; interurbain</span>
+                    <span class="hero-pastille"><i class="bi bi-cash-coin"></i> Économique</span>
+                    <span class="hero-pastille"><i class="bi bi-shield-check"></i> Confiance</span>
+                </div>
+
+                <div class="bg-white text-dark rounded-4 shadow p-3">
+                    <form class="row g-3 align-items-end" method="get" action="{{ path('app_home') }}">
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-circle-fill text-primary small"></i> Départ</label>
+                            <input type="text" class="form-control" name="depart" placeholder="Ville de départ" value="{{ app.request.query.get('depart') }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-geo-alt-fill text-danger"></i> Arrivée</label>
+                            <input type="text" class="form-control" name="arrivee" placeholder="Ville d'arrivée" value="{{ app.request.query.get('arrivee') }}">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label"><i class="bi bi-calendar3"></i> Date</label>
+                            <input type="date" class="form-control" name="date" value="{{ app.request.query.get('date') }}">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn w-100 text-nowrap text-white" style="background-color:#0F6E56;">
+                                <i class="bi bi-search"></i> Rechercher
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
+    </section>
+
+    <div class="container py-4">
 
         <h5 class="mb-3">Trajets disponibles</h5>
 
