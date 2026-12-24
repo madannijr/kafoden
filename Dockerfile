@@ -37,3 +37,5 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts \
     && chown -R www-data:www-data var public/uploads
 
 EXPOSE 10000
+RUN chmod +x docker-entrypoint.sh
+CMD ["./docker-entrypoint.sh"]
