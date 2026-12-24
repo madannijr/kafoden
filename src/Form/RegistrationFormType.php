@@ -29,6 +29,8 @@ class RegistrationFormType extends AbstractType
             ])
             ->add('telephone', TelType::class, [
                 'label' => 'Téléphone',
+                'help'=> 'Numéro GUINEEN : 9 chiffres commençant par 6 (ex : 6XX XX XX XX), ou avec +224',
+                'attr' => ['placeholder' => '6XX XX XX XX', 'inputmode' => 'tel'],
                 'constraints' => [
                     new Regex(
                         pattern: '/^(\+224)?6\d{8}$/',

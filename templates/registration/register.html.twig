@@ -26,6 +26,7 @@
         <div class="mb-3">
             {{ form_label(registrationForm.telephone, null, {'label_attr': {'class': 'form-label'}}) }}
             {{ form_widget(registrationForm.telephone, {'attr': {'class': 'form-control'}}) }}
+            {{ form_help(registrationForm.telephone) }}
             {{ form_errors(registrationForm.telephone) }}
         </div>
 
@@ -44,7 +45,7 @@
         <div class="mb-3">
             {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'class': 'form-label'}}) }}
             <div class="input-group">
-                {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control', 'id': 'password1'}}) }}
+                {{ form_widget(registrationForm.plainPassword.first, {'id': 'password1', 'attr': {'class': 'form-control'}}) }}
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('password1', this)">
                     <i class="bi bi-eye"></i>
                 </button>
@@ -55,7 +56,7 @@
         <div class="mb-4">
             {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'class': 'form-label'}}) }}
             <div class="input-group">
-                {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control', 'id': 'password2'}}) }}
+                {{ form_widget(registrationForm.plainPassword.second, {'id': 'password2', 'attr': {'class': 'form-control'}}) }}
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('password2', this)">
                     <i class="bi bi-eye"></i>
                 </button>
