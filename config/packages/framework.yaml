@@ -5,6 +5,10 @@ framework:
     http_method_override: false
     handle_all_throwables: true
 
+    # Render est un intermédiaire : on lui fait confiance pour savoir si on est en HTTPS
+    trusted_proxies: 'REMOTE_ADDR'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
+
     # Enables session support. Note that the session will ONLY be started if you read or write from it.
     # Remove or comment this section to explicitly disable session support.
     session:
